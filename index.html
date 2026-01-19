@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>อย่าซีเล็ง</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background-image:url("images/bg.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    background-attachment:fixed;
+}
+.container{
+    max-width:1100px;
+    margin:30px auto;
+    background:rgba(255,255,255,0.95);
+    padding:20px;
+    border-radius:15px;
+}
+h1{text-align:center}
+
+.category-bar{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin:20px 0;
+}
+.category-bar button{
+    background:#ff9800;
+    color:white;
+    font-size:16px;
+}
+.category-bar button.active{
+    background:#e65100;
+}
+
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(250px,1fr));
+    gap:15px;
+}
+.menu-card{
+    background:#fafafa;
+    border-radius:12px;
+    padding:12px;
+    text-align:center;
+}
+.menu-card img{
+    width:100%;
+    height:150px;
+    object-fit:cover;
+    border-radius:10px;
+}
+button{
+    border:none;
+    padding:8px 12px;
+    border-radius:6px;
+    cursor:pointer;
+}
+.detail{background:#2196F3;color:white}
+.add{background:#4CAF50;color:white}
+
+.cart{
+    margin-top:30px;
+    background:#fff8e1;
+    padding:15px;
+    border-radius:12px;
+}
+.cart-item{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:8px;
+}
+.qty-btn{background:#ddd}
+.remove{background:#f44336;color:white}
+
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.6);
+    justify-content:center;
+    align-items:center;
+}
+.modal-content{
+    background:white;
+    padding:20px;
+    width:320px;
+    border-radius:12px;
+}
+
+/* mobile */
+@media(max-width:768px){
+    body{background-attachment:scroll}
+    .menu-grid{grid-template-columns:1fr}
+    button{font-size:16px;padding:10px}
+    .modal-content{width:90%}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+<h1>🍽️ ครัวหัวเรือใหญ่</h1>
+
+<div class="category-bar">
+<button class="active" onclick="showCategory('food',this)">🍚 อาหาร</button>
+<button onclick="showCategory('drink',this)">🥤 น้ำ</button>
+<button onclick="showCategory('snack',this)">🍟 ของทานเล่น</button>
+</div>
+
+<!-- ===== อาหาร ===== -->
+<div id="food" class="category">
+<div class="menu-grid">
+<div class="menu-card">
+<img src="images/friedrice.jpg">
+<b>ข้าวผัดคนคุก</b><br>50 บาท
+<button class="detail" onclick="openModal('friedRiceModal')">รายละเอียด</button>
+</div>
+
+<div class="menu-card">
+<img src="images/noodle.jpg">
+<b>ก๋วยเตี๋ยวหัวใจโจร</b><br>45 บาท
+<button class="detail" onclick="openModal('noodleModal')">รายละเอียด</button>
+</div>
+
+<div class="menu-card">
+<img src="images/padthai.jpg">
+<b>ผัดไทยหนมน้า</b><br>60 บาท
+<button class="detail" onclick="openModal('padthaiModal')">รายละเอียด</button>
+</div>
+
+<div class="menu-card">
+<img src="images/tomyum.jpg">
+<b>ต้มยำหวานล่อ</b><br>80 บาท
+<button class="detail" onclick="openModal('tomyumModal')">รายละเอียด</button>
+</div>
+</div>
+</div>
+
+<!-- ===== น้ำ ===== -->
+<div id="drink" class="category" style="display:none">
+<div class="menu-grid">
+<div class="menu-card">
+<img src="images/water.jpg">
+<b>น้ำเปล่า</b><br>10 บาท
+<button class="add" onclick="addItem('water','น้ำเปล่า',10)">เพิ่ม</button>
+</div>
+
+<div class="menu-card">
+<img src="images/coke.jpg">
+<b>โค้ก</b><br>20 บาท
+<button class="add" onclick="addItem('coke','โค้ก',20)">เพิ่ม</button>
+</div>
+</div>
+</div>
+
+<!-- ===== ของทานเล่น ===== -->
+<div id="snack" class="category" style="display:none">
+<div class="menu-grid">
+<div class="menu-card">
+<img src="images/fries.jpg">
+<b>เฟรนช์ฟราย</b><br>35 บาท
+<button class="add" onclick="addItem('fries','เฟรนช์ฟราย',35)">เพิ่ม</button>
+</div>
+
+<div class="menu-card">
+<img src="images/cheeseball.jpg">
+<b>ชีสบอล</b><br>40 บาท
+<button class="add" onclick="addItem('cheeseball','ชีสบอล',40)">เพิ่ม</button>
+</div>
+
+<div class="menu-card">
+<img src="images/nugget.jpg">
+<b>นักเก็ต</b><br>45 บาท
+<button class="add" onclick="addItem('nugget','นักเก็ต',45)">เพิ่ม</button>
+</div>
+</div>
+</div>
+
+<div class="cart">
+<h2>🛒 ตะกร้า</h2>
+<div id="cartList"></div>
+<div id="total">รวมทั้งหมด: 0 บาท</div>
+</div>
+</div>
+
+<!-- ===== MODALS ===== -->
+<div class="modal" id="friedRiceModal">
+<div class="modal-content">
+<h3>ข้าวผัด</h3>
+<select id="frMeat"><option>หมู</option><option>ไก่</option><option>ทะเล</option></select><br><br>
+<select id="frSize"><option value="0">ธรรมดา</option><option value="10">พิเศษ (+10)</option></select><br><br>
+<button class="add" onclick="addFriedRice()">เพิ่ม</button>
+<button onclick="closeModal('friedRiceModal')">ยกเลิก</button>
+</div>
+</div>
+
+<div class="modal" id="noodleModal">
+<div class="modal-content">
+<h3>ก๋วยเตี๋ยว</h3>
+<select id="ndType"><option>บะหมี่</option><option>เส้นเล็ก</option><option>เส้นหมี่</option><option>เส้นใหญ่</option></select><br><br>
+<select id="ndSoup"><option>น้ำใส</option><option>ต้มยำ</option></select><br><br>
+<select id="ndMeat"><option>หมู</option><option>ทะเล</option></select><br><br>
+<select id="ndSize"><option value="0">ธรรมดา</option><option value="10">พิเศษ (+10)</option></select><br><br>
+<button class="add" onclick="addNoodle()">เพิ่ม</button>
+<button onclick="closeModal('noodleModal')">ยกเลิก</button>
+</div>
+</div>
+
+<div class="modal" id="padthaiModal">
+<div class="modal-content">
+<h3>ผัดไทย</h3>
+<select id="ptSize"><option value="0">ธรรมดา</option><option value="10">พิเศษ (+10)</option></select><br><br>
+<button class="add" onclick="addPadThai()">เพิ่ม</button>
+<button onclick="closeModal('padthaiModal')">ยกเลิก</button>
+</div>
+</div>
+
+<div class="modal" id="tomyumModal">
+<div class="modal-content">
+<h3>ต้มยำ</h3>
+<select id="tyType"><option>ทะเล</option><option>ปลา</option></select><br><br>
+<button class="add" onclick="addTomyum()">เพิ่ม</button>
+<button onclick="closeModal('tomyumModal')">ยกเลิก</button>
+</div>
+</div>
+
+<script>
+let cart=[];
+
+function showCategory(id,btn){
+document.querySelectorAll(".category").forEach(c=>c.style.display="none");
+document.getElementById(id).style.display="block";
+document.querySelectorAll(".category-bar button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+}
+
+function openModal(id){document.getElementById(id).style.display="flex"}
+function closeModal(id){document.getElementById(id).style.display="none"}
+
+function addItem(key,name,price){
+let f=cart.find(i=>i.key===key);
+if(f)f.qty++; else cart.push({key,name,price,qty:1});
+renderCart();
+}
+
+function addFriedRice(){
+let s=frSize.value==0?"ธรรมดา":"พิเศษ";
+addItem(`fried-${frMeat.value}-${s}`,`ข้าวผัด (${frMeat.value}, ${s})`,50+parseInt(frSize.value));
+closeModal('friedRiceModal');
+}
+function addNoodle(){
+let s=ndSize.value==0?"ธรรมดา":"พิเศษ";
+addItem(`noodle-${ndType.value}-${ndSoup.value}-${ndMeat.value}-${s}`,
+`ก๋วยเตี๋ยว (${ndType.value}, ${ndSoup.value}, ${ndMeat.value}, ${s})`,
+45+parseInt(ndSize.value));
+closeModal('noodleModal');
+}
+function addPadThai(){
+let s=ptSize.value==0?"ธรรมดา":"พิเศษ";
+addItem(`padthai-${s}`,`ผัดไทย (${s})`,60+parseInt(ptSize.value));
+closeModal('padthaiModal');
+}
+function addTomyum(){
+addItem(`tomyum-${tyType.value}`,`ต้มยำ (${tyType.value})`,80);
+closeModal('tomyumModal');
+}
+
+function renderCart(){
+let t=0;
+cartList.innerHTML="";
+cart.forEach(i=>{
+cartList.innerHTML+=`
+<div class="cart-item">
+${i.name}
+<div>
+<button class="qty-btn" onclick="addItem('${i.key}','${i.name}',${i.price})">+</button>
+${i.qty}
+<button class="qty-btn" onclick="changeQty('${i.key}',-1)">−</button>
+<button class="remove" onclick="changeQty('${i.key}',-999)">❌</button>
+</div>
+</div>`;
+t+=i.price*i.qty;
+});
+total.textContent="รวมทั้งหมด: "+t+" บาท";
+}
+function changeQty(key,d){
+let i=cart.find(x=>x.key===key);
+i.qty+=d;
+if(i.qty<=0)cart=cart.filter(x=>x.key!==key);
+renderCart();
+}
+</script>
+
+</body>
+</html>
